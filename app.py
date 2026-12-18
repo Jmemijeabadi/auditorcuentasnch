@@ -2889,8 +2889,18 @@ div[data-testid="stDialog"] div[role="dialog"]{
   max-width:1120px !important;
   border-radius:24px !important;
 }
-div[data-testid="stDialog"] section{
-  max-height:88vh !important;
+/* Streamlit usa section o div para el diálogo. Limitar y desplazar el
+   mismo elemento, sin afectar las secciones internas ni otros diálogos.
+   Los 6rem dejan espacio para los márgenes y el relleno del modal. */
+[data-testid="stDialog"] [role="dialog"]:has(.modal-helper){
+  position:relative;
+  box-sizing:border-box;
+  min-height:0;
+  max-height:min(88vh, calc(100vh - 6rem));
+  max-height:min(88dvh, calc(100dvh - 6rem));
+  overflow-y:auto !important;
+  overscroll-behavior-y:contain;
+  scrollbar-gutter:stable;
 }
 .modal-helper{
   font-size:12px;
